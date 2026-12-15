@@ -11,8 +11,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Cirreum.Runtime.IdentityProvider" Version="1.1.7" />
-		<PackageReference Include="Cirreum.Identity.Oidc" Version="1.1.5" />
+		<PackageReference Include="Cirreum.Runtime.IdentityProvider" Version="1.1.8" />
+		<PackageReference Include="Cirreum.Identity.Oidc" Version="1.1.6" />
 	</ItemGroup>
 
 </Project>

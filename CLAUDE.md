@@ -24,12 +24,12 @@ dotnet pack --configuration Release
    - Marker-type dedup via `AddOidcIdentityMarker` — provider registration runs once even across repeat calls.
    - Calls `builder.RegisterIdentityProvider<OidcIdentityProviderRegistrar, OidcIdentityProviderSettings, OidcIdentityProviderInstanceSettings>()` from Layer 4.
    - Invokes the optional `Action<IIdentityBuilder>` callback so apps can call `.AddProvisioner<T>(key)` per configured instance.
-   - Namespace `Microsoft.Extensions.Hosting` so consumers get it for free.
+   - Namespace `Cirreum.Runtime`, which an application already imports for `DomainApplication`.
 
 2. **`MapOidcIdentity(endpoints)`** (`Extensions/Builder/EndpointRouteBuilderExtensions.cs`)
    - Resolves `IEnumerable<IdentityProviderMapping>` from DI.
    - Filters to `ProviderName == "Oidc"` and invokes each mapping's deferred `Map(endpoints)` closure.
-   - Namespace `Microsoft.AspNetCore.Builder` (where Map*/MapGet live by convention).
+   - Namespace `Cirreum.Runtime`.
 
 ### What this package does NOT do
 
@@ -48,7 +48,7 @@ src/Cirreum.Runtime.Identity.Oidc/
 └── Cirreum.Runtime.Identity.Oidc.csproj
 ```
 
-`RootNamespace` = `Cirreum.Runtime` (matches sibling Runtime Extensions packages), but extension classes override to `Microsoft.Extensions.Hosting` / `Microsoft.AspNetCore.Builder` for discoverability.
+`RootNamespace` = `Cirreum.Runtime` (matches sibling Runtime Extensions packages), and the extension classes are declared in `Cirreum.Runtime` too.
 
 ## Dependencies
 
